@@ -5,15 +5,15 @@
 class Indietool < Formula
   desc "An all-in-one tool for unified infrastructure management"
   homepage "https://github.com/indietool/cli"
-  version "0.0.9"
+  version "0.1.0"
   license "Apache-2.0"
 
   depends_on "ca-certificates" => :optional
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/indietool/cli/releases/download/v0.0.9/indietool-0.0.9-darwin-amd64.tar.gz"
-      sha256 "fa6f72a888d41f1578e02722240fb20153a46cd9c6133442b2221d4100d69216"
+      url "https://github.com/indietool/cli/releases/download/v0.1.0/indietool-0.1.0-darwin-amd64.tar.gz"
+      sha256 "869f606a26d19a7ac5ad83f575b5e963d8ec7b9c9f8125519b196dd5b2d5515b"
 
       define_method(:install) do
         bin.install "indietool"
@@ -23,8 +23,8 @@ class Indietool < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/indietool/cli/releases/download/v0.0.9/indietool-0.0.9-darwin-arm64.tar.gz"
-      sha256 "2ea91d66fae61fa966bce4dbe6539f35abc1aa24524f464db17e0094db8e65d2"
+      url "https://github.com/indietool/cli/releases/download/v0.1.0/indietool-0.1.0-darwin-arm64.tar.gz"
+      sha256 "d66393d3a02950a99abf4f38e9570b7c7856dfa420d5b53032011376f6e84fdd"
 
       define_method(:install) do
         bin.install "indietool"
@@ -37,8 +37,8 @@ class Indietool < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/indietool/cli/releases/download/v0.0.9/indietool-0.0.9-linux-amd64.tar.gz"
-      sha256 "e341b9f4614a3231cb6800097d87321fa97b42526afebe4c42bb73f4849a8cc8"
+      url "https://github.com/indietool/cli/releases/download/v0.1.0/indietool-0.1.0-linux-amd64.tar.gz"
+      sha256 "14359d8302a684c7a8da7839e5cd0c3367e0502f224bbc85f6ea0a18b8edcdfe"
       define_method(:install) do
         bin.install "indietool"
 
@@ -47,8 +47,8 @@ class Indietool < Formula
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/indietool/cli/releases/download/v0.0.9/indietool-0.0.9-linux-arm64.tar.gz"
-      sha256 "86c4c11d56aafcebae24689a15fa154eebc40129fb7eecd4cc0a349ea9daa7ac"
+      url "https://github.com/indietool/cli/releases/download/v0.1.0/indietool-0.1.0-linux-arm64.tar.gz"
+      sha256 "c6ddf44f5869b3b9743b9b4e7f48abe78a0a3d2adcdaa9b1c0a84ab88a7eb453"
       define_method(:install) do
         bin.install "indietool"
 
@@ -59,6 +59,6 @@ class Indietool < Formula
   end
 
   test do
-    system "#{bin}/indietool", "--version"
+    system "#{bin}/indietool", "version"
   end
 end
